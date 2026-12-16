@@ -21,13 +21,14 @@ interface Labels {
 const props = withDefaults(
     defineProps<{
         purchaseUrl: string;
+        productId?: number | string | null;
         buttonText?: string;
         labels?: Labels;
     }>(),
-    { buttonText: "Instant Purchase", labels: () => ({}) },
+    { productId: null, buttonText: "Instant Purchase", labels: () => ({}) },
 );
 
-const ip = createInstantPurchase(props.purchaseUrl);
+const ip = createInstantPurchase(props.purchaseUrl, document, undefined, props.productId);
 const confirming = ref(false);
 const placing = ref(false);
 const message = ref("");
@@ -68,7 +69,7 @@ async function confirm(): Promise<void> {
                     <dd class="text-ink">{{ ip.data.value.paymentToken.summary }}</dd>
                 </div>
                 <div v-if="ip.data.value.shippingAddress" class="flex justify-between gap-3">
-                    <dt>{{ t("shipping", "Shipping to") }}</dt>
+                    <dt>{{ t("shipping", "Shipping To") }}</dt>
                     <dd class="text-ink">{{ ip.data.value.shippingAddress.summary }}</dd>
                 </div>
                 <div v-if="ip.data.value.shippingMethod" class="flex justify-between gap-3">
